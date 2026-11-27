@@ -1,4 +1,6 @@
 0.11.2
+ - feat: new command `chipstream-compress` for lossless compression of .rtdc
+   files, optionally with cropped event images (`--crop-event-images`)
  - fix: `python -m chipstream.cli` failed with ModuleNotFoundError
  - fix: `chipstream-cli --recursive` silently did nothing when PATH_IN is a file
  - fix: malformed `-ks`/`-kb`/`-kf`/`-kg` arguments of `chipstream-cli` caused

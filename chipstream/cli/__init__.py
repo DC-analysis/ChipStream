@@ -1,1 +1,1 @@
-from ._main import main  # noqa: F401
+from ._main import main, main_compress  # noqa: F401

@@ -42,6 +42,7 @@ torch = ["torch>=2.2"]
 
 [project.scripts]
 chipstream-cli = "chipstream.cli:main"
+chipstream-compress = "chipstream.cli:main_compress"
 chipstream-gui = "chipstream.gui:main"
 
 [project.urls]
