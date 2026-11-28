@@ -69,13 +69,15 @@ def test_cli_compress_basin(cli_runner, tmp_path):
                                 "-b", str(path_moved),
                                 "--crop-event-images",
                                 "--crop-method", "box",
-                                "-c", "zstd-1",
+                                # higher than the zstd-5 of the input
+                                # (otherwise the data are copied)
+                                "-c", "zstd-9",
                                 "--num-cpus", "2",
                                 ])
     assert result.exit_code == 0, result.output
     with h5py.File(path_out) as h5:
         assert "image" in h5["basin_events"]
-        assert h5["events/deform"]._filters["32015"][0] == 1
+        assert h5["events/deform"]._filters["32015"][0] == 9
 
 
 def test_cli_compress_errors(cli_runner, tmp_path):

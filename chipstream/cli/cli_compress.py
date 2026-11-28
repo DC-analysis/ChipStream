@@ -98,7 +98,8 @@ Recursively compress all .rtdc files in a directory::
               help="Data compression algorithm and level, either 'none' or "
                    "one of 'zstd-1' to 'zstd-9'. Decrease compression level "
                    "when the CPU is too slow, increase it when this disk "
-                   "is too slow.")
+                   "is too slow. Features that are already compressed "
+                   "with the same or a higher level are copied.")
 @click.option("-r", "--recursive", is_flag=True,
               help="Recurse into subdirectories.")
 @click.option("--num-cpus",
