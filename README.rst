@@ -34,6 +34,8 @@ If you have installed ChipStream from PyPI, you can start it with
     chipstream-gui
     # command-line interface
     chipstream-cli
+    # lossless compression (optionally with cropped event images)
+    chipstream-compress
 
 
 Citing ChipStream

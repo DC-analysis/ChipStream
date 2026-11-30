@@ -41,6 +41,7 @@ Finally, you can install ChipStream::
 
 The ``[all]`` extra is an alias for ``[cli,gui,torch]``. With the capabilities:
 
- - ``cli``: command-line interface (``chipstream-cli`` command)
+ - ``cli``: command-line interface (``chipstream-cli`` and
+   ``chipstream-compress`` commands)
  - ``gui``: graphical user interface (``chipstream-gui`` command)
  - ``torch``: install PyTorch (machine-learning for segmentation)
