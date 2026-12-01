@@ -32,7 +32,7 @@ def test_cli_compress(cli_runner, tmp_path, crop):
         args.append("--crop-event-images")
     result = cli_runner.invoke(cli_compress.chipstream_compress, args)
     assert result.exit_code == 0, result.output
-    assert "Compression: done" in result.output
+    assert "Compression 100% (done)" in result.output
     path_out = tmp_path / "raw_dcn_compressed.rtdc"
     with read.HDF5Data(path_dcn) as hd:
         image = hd.image[:]
