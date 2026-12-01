@@ -198,7 +198,8 @@ def compress_dataset(path_in: pathlib.Path,
                      **kwargs) -> bool:
     """Compress a single file, return whether this was successful"""
     def progress(fraction):
-        click.echo(f"\rCompression: {fraction:.0%}", nl=False)
+        # never show 100%
+        print(f"Compression {fraction * 0.99:.0%}", end="\r", flush=True)
 
     path_out.parent.mkdir(parents=True, exist_ok=True)
     try:
@@ -214,5 +215,5 @@ def compress_dataset(path_in: pathlib.Path,
         click.secho(f"\nCould not compress {path_in}:\n"
                     f"{traceback.format_exc()}", fg="red")
         return False
-    click.echo(f"\rCompression: done, output file: {path_out}")
+    print("Compression 100% (done)     ")
     return True
