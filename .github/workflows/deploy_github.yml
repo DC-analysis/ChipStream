@@ -63,8 +63,38 @@ jobs:
         dir dist\\ChipStream
         # Run the binary (the most simple test)
         dist\\ChipStream\\ChipStream.exe --version
+    - name: Azure Trusted Signing of executables
+      if: runner.os == 'windows'
+      uses: azure/trusted-signing-action@v0.5.0
+      with:
+        azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+        azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
+        azure-client-secret: ${{ secrets.AZURE_CLIENT_SECRET }}
+        endpoint: ${{ secrets.AZURE_ENDPOINT }}
+        trusted-signing-account-name: ${{ secrets.AZURE_CODE_SIGNING_NAME }}
+        certificate-profile-name: ${{ secrets.AZURE_CERT_PROFILE_NAME }}
+        # Sign all exes inside the folder
+        files-folder: .\build-recipes\dist\ChipStream
+        files-folder-filter: exe
+    - name: Create windows installer
+      if: runner.os == 'windows'
+      working-directory: ./build-recipes
+      run: |
         python win_make_iss.py
         ISCC.exe /Q win_chipstream.iss
+    - name: Azure Trusted Signing of installer
+      if: runner.os == 'windows'
+      uses: azure/trusted-signing-action@v0.5.0
+      with:
+        azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+        azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
+        azure-client-secret: ${{ secrets.AZURE_CLIENT_SECRET }}
+        endpoint: ${{ secrets.AZURE_ENDPOINT }}
+        trusted-signing-account-name: ${{ secrets.AZURE_CODE_SIGNING_NAME }}
+        certificate-profile-name: ${{ secrets.AZURE_CERT_PROFILE_NAME }}
+        # Sign all exes inside the folder
+        files-folder: .\build-recipes\Output
+        files-folder-filter: exe
     - name: Release Assets
       uses: softprops/action-gh-release@v1
       with:
